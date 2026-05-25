@@ -1,6 +1,3 @@
-# Beautiful Ad Copy Dashboard (HTML + Tracking)
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -104,6 +101,30 @@
     <!-- Sidebar -->
     <aside class="col-span-12 lg:col-span-3 space-y-5">
 
+      <!-- Camera Confidence Guide -->
+      <div class="glass rounded-3xl p-5">
+        <details class="group">
+          <summary class="font-bold text-lg cursor-pointer flex justify-between items-center text-blue-300">
+            <span>🎥 Camera Confidence Guide</span>
+            <span class="transition group-open:rotate-180">▼</span>
+          </summary>
+          <div class="mt-4 space-y-3 text-sm text-slate-300 leading-relaxed">
+            <p><strong class="text-white">1. The Mindset:</strong> Talk to "One Friend", not a huge audience. Put a sticky note next to the lens to focus.</p>
+            <p><strong class="text-white">2. Pre-Roll Smile:</strong> Hit record, smile naturally for 3 seconds in silence, then start speaking.</p>
+            <p><strong class="text-white">3. Fix the Pace:</strong> Speak 20% slower than you think. Pause for 1-2 seconds after your hooks.</p>
+            <p><strong class="text-white">4. Stand Up:</strong> Stand up while recording. Let your hands move naturally to bring out your energy.</p>
+            <p><strong class="text-white">5. Teleprompter:</strong> Use a free app near the lens. It prevents you from looking lost or trying to memorize.</p>
+            <p><strong class="text-white">6. The Warm-Up Rule:</strong> The first 5 takes will be bad. Don't hit stop. Just laugh it off and keep rolling!</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Language Filter -->
+      <div class="glass rounded-3xl p-5">
+        <h2 class="font-bold text-lg mb-4">Language</h2>
+        <div id="languageFilters" class="space-y-3"></div>
+      </div>
+
       <!-- Specialist Filter -->
       <div class="glass rounded-3xl p-5">
         <h2 class="font-bold text-lg mb-4">Copywriters</h2>
@@ -178,6 +199,7 @@
     // STATE
     // =============================
 
+    let selectedLanguage = 'hinglish';
     let selectedSpecialist = 'all';
     let selectedOffer = 'all';
     let statusFilter = 'all';
@@ -257,8 +279,27 @@
 
     function buildFilters() {
 
+      const languageContainer = document.getElementById('languageFilters');
       const specialistContainer = document.getElementById('specialistFilters');
       const offerContainer = document.getElementById('offerFilters');
+
+      languageContainer.innerHTML = `
+        <button
+          onclick="selectLanguage('all')"
+          class="w-full text-left px-4 py-3 rounded-2xl bg-slate-700 hover:bg-slate-600 transition">
+          All Languages
+        </button>
+        <button
+          onclick="selectLanguage('hinglish')"
+          class="w-full text-left px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/10 transition mt-2">
+          Hinglish
+        </button>
+        <button
+          onclick="selectLanguage('english')"
+          class="w-full text-left px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/10 transition mt-2">
+          English
+        </button>
+      `;
 
       specialistContainer.innerHTML = `
         <button
@@ -305,6 +346,11 @@
       });
     }
 
+    function selectLanguage(value) {
+      selectedLanguage = value;
+      renderCards();
+    }
+
     function selectSpecialist(value) {
       selectedSpecialist = value;
       renderCards();
@@ -323,17 +369,17 @@
 
       const scripts = [];
 
-      Object.entries(AD_DATA.copies).forEach(([offerKey, specialists]) => {
-
-        Object.entries(specialists).forEach(([specialistKey, copies]) => {
-
-          copies.forEach(copy => {
-
-            scripts.push({
-              ...copy,
-              offerKey,
-              specialistKey,
-              uid: `${offerKey}_${specialistKey}_${copy.id}`
+      Object.entries(AD_DATA.copies).forEach(([languageKey, offers]) => {
+        Object.entries(offers).forEach(([offerKey, specialists]) => {
+          Object.entries(specialists).forEach(([specialistKey, copies]) => {
+            copies.forEach(copy => {
+              scripts.push({
+                ...copy,
+                languageKey,
+                offerKey,
+                specialistKey,
+                uid: `${languageKey}_${offerKey}_${specialistKey}_${copy.id}`
+              });
             });
           });
         });
@@ -370,6 +416,11 @@
       const recordedScripts = getRecordedScripts();
 
       let scripts = getAllScripts();
+
+      // Language Filter
+      if (selectedLanguage !== 'all') {
+        scripts = scripts.filter(s => s.languageKey === selectedLanguage);
+      }
 
       // Specialist Filter
       if (selectedSpecialist !== 'all') {
@@ -439,6 +490,7 @@
                 <span>📍 ${script.placement}</span>
                 <span>📝 ${script.word_count || 0} words</span>
                 <span>🎯 ${script.offerKey}</span>
+                <span class="capitalize">🌐 ${script.languageKey}</span>
               </div>
             </div>
 
@@ -540,61 +592,3 @@
 
 </body>
 </html>
-```
-
----
-
-## Folder Structure
-
-```bash
-/project-folder
-  ├── index.html
-  └── ad_data.js
-```
-
----
-
-## Features Included
-
-* Beautiful modern glassmorphism UI
-* All ad scripts automatically rendered
-* Copywriter filters
-* Offer filters
-* Search functionality
-* Select scripts for recording
-* Track recorded videos
-* LocalStorage persistence
-* Copy-to-clipboard
-* Responsive mobile layout
-* CTA + Why It Works section
-* Recording progress stats
-* Pending/Recorded filtering
-
----
-
-## How Tracking Works
-
-The dashboard stores:
-
-* Selected scripts
-* Recorded scripts
-
-inside browser LocalStorage.
-
-So even after refreshing the page, your recording progress remains saved.
-
----
-
-## Optional Upgrades You Can Add Later
-
-* Firebase sync
-* Multi-user login
-* Video upload per script
-* Google Sheets integration
-* Analytics dashboard
-* Drag & drop workflow
-* Kanban board
-* AI voiceover generation
-* Reel shot checklist
-* Script approval status
-* Content calendar
