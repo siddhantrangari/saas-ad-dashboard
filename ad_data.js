@@ -6,7 +6,8 @@ const AD_DATA = {
     { key: "bencivenga", name: "Gary Bencivenga", label: "Proof-First Believability", era: "1970s–2000s", color: "#534AB7", bg: "#EEEDFE" },
     { key: "caples", name: "John Caples", label: "Tested Headlines", era: "1920s–1980s", color: "#854F0B", bg: "#FAEEDA" },
     { key: "hormozi", name: "Alex Hormozi", label: "$100M Offer Stack", era: "2010s–present", color: "#D85A30", bg: "#FAECE7" },
-    { key: "gadzhi", name: "Iman Gadzhi", label: "Young Disruptor Style", era: "2017–present", color: "#3B6D11", bg: "#EAF3DE" }
+    { key: "gadzhi", name: "Iman Gadzhi", label: "Young Disruptor Style", era: "2017–present", color: "#3B6D11", bg: "#EAF3DE" },
+    { key: "rajjat", name: "Rajjat Rangari", label: "Modern AI Creator", era: "2020s–present", color: "#D81B60", bg: "#FCE4EC" }
   ],
   offers: {
     L0: {
@@ -20,10 +21,108 @@ const AD_DATA = {
       tagline: "Build Your SaaS in Just 5 Days",
       price: "INR 2,499",
       goal: "Direct enrollment"
+    },
+    L2: {
+      name: "L2 — 4 Weeks / 30 Days",
+      tagline: "Launch your first SaaS in just 30 days",
+      price: "INR 29,990",
+      goal: "Premium program enrollment"
     }
   },
   copies: {
     L0: {
+      rajjat: [
+        {
+                "id": 1,
+                "placement": "Instagram Reel",
+                "headline": "Tumne ek cheez notice ki? AI ne content creation aur software building ka game change kar diya hai.",
+                "body": "Kal tak jahan ek SaaS product banane ke liye 6 mahine aur badi tech team lagti thi... wahi aaj solo founders AI aur laptop use karke launch kar rahe hain.\n\nProblem sirf itni hai... mostly logo ko lagta hai unhe coding aani chahiye. Par AI tools ne wo barrier tod diya hai.\n\nAaj hi mera 3-Hour live workshop join karo 'Build Your SaaS Launchpad'. Main step-by-step bataunga kaise shuru karein bina kisi coding knowledge ke.",
+                "cta": "Free Workshop mein join karo \u2014 link in bio",
+                "why_it_works": "Adapted from Marathi Script 1. Leverages the 'AI is changing the game' hook while speaking directly to the audience's fear of coding. Positions the L0 workshop as the perfect starting point.",
+                "word_count": 73
+        },
+        {
+                "id": 2,
+                "placement": "Facebook Ad",
+                "headline": "Sab log AI ke baare me baat kar rahe hain, par actually build kitne log kar rahe hain?",
+                "body": "Difference sirf AI tools me nahi hai... difference workflow mein hai.\n\nKaunse prompts se actual production-ready code milta hai? AI agents ko combine kaise karte hain? Aur bina technical background ke bugs kaise fix karte hain?\n\nAaj bhi bahut kam logo ko AI professionally use karna aata hai. Isliye ye ek huge advantage hai unke liye jo aaj shuru karte hain.\n\nMere 3-hour live workshop 'Build Your SaaS Launchpad' mein main tumhe apna exact workflow dikhaunga.",
+                "cta": "Register for the workshop \u2014 Link below",
+                "why_it_works": "Adapted from Marathi Script 2. Focuses on the gap between talking about AI and actually using it. Highlights the importance of 'workflow' over just tools.",
+                "word_count": 76
+        },
+        {
+                "id": 3,
+                "placement": "YouTube Pre-roll",
+                "headline": "Market ko slow development nahi chahiye, unhe fast AI-built solutions chahiye.",
+                "body": "Aaj businesses ko sirf tools nahi chahiye, unhe aese micro SaaS products chahiye jo unki specific problems solve karein.\n\nAur the best part? Ye products banane ke liye ab tumhe mahino coding karne ki zaroorat nahi hai. Tum directly AI agents ka use karke fast and robust solutions build kar sakte ho.\n\nProblem bas itni hai ki mostly founders traditional methods me fass jate hain. Agar tum fast-mover banna chahte ho, toh mera 3-hour workshop join karo.",
+                "cta": "Click the link to join live",
+                "why_it_works": "Adapted from Marathi Script 4. Taps into market demand and the shift from traditional slow development to fast AI-assisted building.",
+                "word_count": 76
+        },
+        {
+                "id": 4,
+                "placement": "Instagram Feed",
+                "headline": "Ideas bahut hain, par banaye kaise?",
+                "body": "Kahi baar aisa hota hai ki tumhare paas ek brilliant software idea hota hai, par tumhe lagta hai 'Mujhe toh code karna hi nahi aata'.\n\nAaj AI ne ye excuse khatam kar diya hai. Tum apne ideas ko direct working products me turn kar sakte ho. UI generate kar sakte ho, backend set up kar sakte ho, aur pura product ready kar sakte ho.\n\nYe sab kaise hota hai? Main apne 3-hour live workshop me step-by-step dikhaunga.",
+                "cta": "Sign up for the launchpad workshop",
+                "why_it_works": "Adapted from Marathi Script 6. Addresses the common frustration of having ideas but lacking execution skills. Offers a clear, zero-code solution.",
+                "word_count": 75
+        },
+        {
+                "id": 5,
+                "placement": "LinkedIn Ad",
+                "headline": "Imagine karo... tum akele apne laptop par ek poora software business chala rahe ho.",
+                "body": "Pehle ye karne ke liye ek CTO, frontend developer, backend developer aur designer lagte the.\n\nAaj? Tumhara laptop aur right AI agents ki understanding kafi hai. Tum akele aese products build kar sakte ho jo badi teams mahino me banati hain.\n\nYe sirf ek trend nahi hai, ye tech industry ka future hai. Agar tum is naye founder ecosystem me enter karna chahte ho, toh mera 3-Hour live workshop tumhare liye hai.",
+                "cta": "Register free today",
+                "why_it_works": "Adapted from Marathi Script 8. Paints a compelling picture of the solo-founder lifestyle made possible by AI, contrasting it with traditional team requirements.",
+                "word_count": 76
+        },
+        {
+                "id": 6,
+                "placement": "Twitter/X Post",
+                "headline": "AI ek nayi 'Founder Economy' build kar raha hai.",
+                "body": "Jahan log sirf ideas share nahi karte, wo un ideas ko 48 hours me ship karte hain.\n\nDevelopers ke bina. Huge budgets ke bina. Sirf AI aur smart workflows ka use karke. Brands aur users in naye fast-moving products ko pasand kar rahe hain.\n\nAgar tum aaj ye AI-building skills seekh lete ho, toh you are ahead of 99% of people.\n\nStart your journey with my 3-Hour live 'Build Your SaaS Launchpad' workshop.",
+                "cta": "Link in bio to join",
+                "why_it_works": "Adapted from Marathi Script 10. Introduces the concept of the 'Founder Economy' driven by AI, creating FOMO and positioning the workshop as the gateway.",
+                "word_count": 75
+        },
+        {
+                "id": 7,
+                "placement": "Instagram Reel Hook",
+                "headline": "Before AI, software banane me barso ka coding experience lagta tha.",
+                "body": "Aur aaj? Ek laptop, tumhari creativity, aur right AI workflow se tum kuch hi dino me complete SaaS products create kar sakte ho.\n\nAur mazedar baat pata hai? Customers ko isse farq nahi padta ki code kisne likha. Unhe bas solution chahiye.\n\nJo founders aaj AI use karna seekh rahe hain, wo market me sabse fast grow ho rahe hain. Agar tumhe piche nahi rehna hai, toh mera 3-hour live workshop attend karo.",
+                "cta": "Secure your spot now",
+                "why_it_works": "Adapted from Marathi Script 12. Emphasizes the democratization of software creation. The 'customers don't care who wrote the code' insight is highly persuasive.",
+                "word_count": 78
+        },
+        {
+                "id": 8,
+                "placement": "YouTube Ad",
+                "headline": "AI ne kya kamaal kiya hai main tumhe batata hoon.",
+                "body": "Samjho tumhare paas ek SaaS idea hai.\n\n2-3 saal pehle, tumhe developers dhundhne padte, mahino wait karna padta, aur lakho rupaye kharch hote. Aaj? Log AI tools se laptop par baith ke khud build kar rahe hain.\n\nFeatures ban rahe hain, backend AI handle kar raha hai. Agar tum aaj shuru karte ho, toh aage aane wale mahino me tumhare paas 10X zyada opportunities hongi.\n\nIsliye maine banaya hai 'Build Your SaaS Launchpad' 3-hour live workshop. Zero code required.",
+                "cta": "Register for the live workshop",
+                "why_it_works": "Adapted from Marathi Script 14. Uses a before-and-after narrative to highlight the value of AI tools. Focuses on the L0 workshop as the low-barrier entry to this new world.",
+                "word_count": 81
+        },
+        {
+                "id": 9,
+                "placement": "WhatsApp Message",
+                "headline": "Agar tum AI ko ignore kar rahe ho, toh tech industry tumhe piche chhod degi.",
+                "body": "Kyunki ab code sirf likha nahi jata... wo generate bhi hota hai.\n\nFeatures AI build kar raha hai, logic AI samajh raha hai, aur bugs AI fix kar raha hai. Jo businesses is change ko adapt kar rahe hain wo faster aur cheaper products launch kar rahe hain.\n\nAgar tum ye skill seekh lete ho, toh tum khud apne ideas ko reality me badal sakte ho. Mera 3-hour live workshop tumhe ye exact workflow sikhayega.",
+                "cta": "Message YES for the link",
+                "why_it_works": "Adapted from Marathi Script 17. Creates a strong sense of urgency and necessity. The 'code is generated, not written' line is a paradigm shift for the reader.",
+                "word_count": 78
+        },
+        {
+                "id": 10,
+                "placement": "LinkedIn Ad",
+                "headline": "Silicon Valley style startups launch karne ke liye ab VC funding nahi chahiye.",
+                "body": "Pehle ek robust software launch karne ke liye badi tech teams ki zaroorat hoti thi. Par aaj AI ke aane se, ek solo founder bhi professionally built SaaS launch kar sakta hai.\n\nUsers ko unique aur fast solutions chahiye. Aur jo founders AI ka use karke products bana rahe hain, wo naturally stand out karte hain.\n\nSikho ki kaise tum bina funding aur bina coding ke apna SaaS launchpad bana sakte ho mere 3-hour live workshop me.",
+                "cta": "Click here to register for free",
+                "why_it_works": "Adapted from Marathi Script 19. Debunks the myth that you need massive funding to build a tech product. Positions AI as the great equalizer.",
+                "word_count": 80
+        }
+],
       schwartz: [
         {
           id: 1, placement: "Instagram Reel Hook",
@@ -600,6 +699,98 @@ const AD_DATA = {
       ]
     },
     L1: {
+      rajjat: [
+        {
+                "id": 1,
+                "placement": "Instagram Feed Ad",
+                "headline": "Kabhi socha hai ki badi tech companies jaisa software akele kaise banaye?",
+                "body": "Funny baat batau? Aisa karne ke liye ab tumhe badi tech team ya expensive setup ki zaroorat nahi hai.\n\nAaj AI se tum apne ideas ko actual working products me turn kar sakte ho. Frontend design se lekar complex backend logic tak, AI sab handle kar sakta hai.\n\nAur the best part? Market me aise products ki bhari demand hai.\n\nMere 5-Day live cohort me main tumhe sikhaunga ki kaise AI ka use karke apna micro SaaS 5 dino me build karein. Only INR 2,499.",
+                "cta": "Join the 5-Day Cohort",
+                "why_it_works": "Adapted from Marathi Script 3. Challenges the notion that complex software requires large teams. Introduces the 5-day structured approach as the enabler.",
+                "word_count": 86
+        },
+        {
+                "id": 2,
+                "placement": "YouTube Ad",
+                "headline": "Agar tum micro SaaS products build kar sakte ho, toh unlimited recurring revenue bana sakte ho.",
+                "body": "Aur iske liye tumhe kisi expensive coding bootcamp me jane ki zaroorat nahi hai.\n\nTum ye sab skip karke, AI tools ka use karke kuch hi dino me apne ideas ko market me la sakte ho. Businesses aise AI-powered solutions dhoondh rahe hain.\n\nYe sirf ek technical skill nahi hai, ye ek completely nayi income opportunity hai. Aur isey miss karna sabse badi galti hogi.\n\nMere 5-Day live cohort me enroll karo jahan hum zero-code strategy se exactly yahi karenge.",
+                "cta": "Enroll for INR 2,499",
+                "why_it_works": "Adapted from Marathi Script 5. Focuses heavily on the financial outcome (recurring revenue) and positions AI as the shortcut to achieving it without traditional coding.",
+                "word_count": 86
+        },
+        {
+                "id": 3,
+                "placement": "LinkedIn Post",
+                "headline": "Log sochte hain AI sirf emails likhne ke liye hai. The real game is AI SaaS Building.",
+                "body": "Jahan log actual recurring revenue generate karne wale products build kar rahe hain... bina code likhe. Bina developers hire kiye.\n\nBusinesses ko aise fast aur efficient solutions chahiye kyunki traditional software development bahut slow aur costly hai.\n\nIsliye jo founders aaj AI-assisted development seekh rahe hain, unhe early advantage mil raha hai.\n\nMere 5-Day live cohort me aao, aur sikho kaise 5 dino me ek functional SaaS prototype launch karein.",
+                "cta": "Secure your seat for the next batch",
+                "why_it_works": "Adapted from Marathi Script 7. Repositions AI from a basic writing tool to a serious software development engine. Appeals to professionals on LinkedIn looking for high-leverage skills.",
+                "word_count": 82
+        },
+        {
+                "id": 4,
+                "placement": "Twitter Thread",
+                "headline": "Traditional app development me lakho ka kharch aata hai. AI ne ise badal diya hai.",
+                "body": "Imagine karo... agar tum woh same quality ke products khud build kar sako, woh bhi fraction of cost and time me?\n\nAnd this is possible using AI. Ye businesses aur solo founders ke liye ek smart option hai. Less time. Less headache. Fast delivery.\n\nAaj bahut se log AI building ka use karke profitable micro SaaS chala rahe hain. Tumhe bas right tools aur system pata hona chahiye.\n\nJoin my 5-Day Live Cohort for INR 2,499 to learn this system.",
+                "cta": "Link in bio to enroll",
+                "why_it_works": "Adapted from Marathi Script 9. Contrasts the high cost of traditional development with the low cost/high speed of AI development. Perfect for a Twitter thread format.",
+                "word_count": 86
+        },
+        {
+                "id": 5,
+                "placement": "Instagram Reel",
+                "headline": "Successful Micro SaaS products random nahi hote. Uske piche ek workflow hota hai.",
+                "body": "Jyada tar logo ko lagta hai sirf ChatGPT use karne se product ban jayega.\n\nPar actually high-quality products banane ke liye right prompts, AI workflows, aur validation strategies ki zaroorat hoti hai. Market me aise validated products ki bahut demand hai.\n\nAgar tum ye systematic approach seekh lo, toh tum apne ideas ko successful SaaS me convert kar sakte ho.\n\nMain apne 5-Day live cohort me ye exact system sikhata hoon. Join me to build your SaaS in 5 days.",
+                "cta": "Enroll today \u2014 link in bio",
+                "why_it_works": "Adapted from Marathi Script 11. Differentiates between casual AI use and professional AI workflows. Promises a proven system in the 5-day cohort.",
+                "word_count": 86
+        },
+        {
+                "id": 6,
+                "placement": "Facebook Ad",
+                "headline": "Most log AI ko homework ya basic tasks ke liye use kar rahe hain.",
+                "body": "Par smart log AI se actual software products, automation workflows aur recurring revenue businesses create kar rahe hain.\n\nWo bhi bina kisi expensive developer team ke. Bas ek laptop, AI system ka knowledge, aur execution.\n\nBusinesses aise creators aur founders ko dhoondh rahe hain kyunki ye faster aur cheaper hai.\n\nKya tum is skill ko seekhkar apna pehla SaaS build karne ke liye ready ho? Agar haan, toh mera 5-Day cohort tumhare liye hai.",
+                "cta": "Sign up for the 5-Day Cohort",
+                "why_it_works": "Adapted from Marathi Script 13. Challenges the reader to be part of the 'smart' group using AI for serious business. A strong call to action for the 5-day program.",
+                "word_count": 83
+        },
+        {
+                "id": 7,
+                "placement": "WhatsApp Broadcast",
+                "headline": "Notice kiya hai ki solo founders akele complex apps launch kar rahe hain?",
+                "body": "Aur comments me sab puchte hain... 'Ye akele kaise banaya?'\n\nHonestly, logo ko aaj bhi lagta hai ki aise products banane ke liye badi team lagti hai. Par reality different hai.\n\nAaj AI ke sath ek solo founder bhi top-tier software create kar sakta hai aur profitable business chala sakta hai. Normal development approach ab purani ho chuki hai.\n\nJo log aaj early stage me AI building seekh rahe hain, wo aage jaa kar dominate karenge. 5 dino me apna SaaS build karna sikho mere cohort me.",
+                "cta": "Join the cohort for INR 2,499",
+                "why_it_works": "Adapted from Marathi Script 15. Capitalizes on the curiosity generated by successful solo founders. Promises to reveal their secrets in the 5-day cohort.",
+                "word_count": 92
+        },
+        {
+                "id": 8,
+                "placement": "Instagram Feed Ad",
+                "headline": "Aaj ek shocking reality batata hoon...",
+                "body": "Smart founders single laptop par baithkar aise SaaS products build kar rahe hain jiske liye pehle tech agencies lakho rupaye charge karti thi.\n\nBina kisi coding background ke. Zero code. AI agents aur tools ka use karke.\n\nYe founders koi expert coders nahi the. Wo bas normal log the, jinhe ek problem dikhi, aur unhone AI tools ka right workflow use karke apna micro SaaS launch kar diya.\n\nSirf 5 dino mein tum bhi apna SaaS prototype ready kar sakte ho. Join my 5-Day Live Cohort for just INR 2,499.",
+                "cta": "Start building today \u2014 Link in description",
+                "why_it_works": "Adapted from Marathi Script 16. Uses the 'shocking reality' hook to reveal that normal people are building SaaS. Directs urgency towards the 5-Day challenge.",
+                "word_count": 85
+        },
+        {
+                "id": 9,
+                "placement": "LinkedIn Post",
+                "headline": "Ek side developers aaj bhi manually code likh rahe hain...",
+                "body": "Aur dusri side kuch smart log AI use karke kuch hi dino me complete products ship kar rahe hain. Yahi sabse bada advantage hai aaj ke time pe.\n\nAI ki wajah se ab tumhe mahino development par kharch karne ki zaroorat nahi hai. Tum fast launch kar sakte ho, test kar sakte ho, aur iterate kar sakte ho.\n\nMarket ko fast execution pasand hai.\n\nAgar tum ye speed aur efficiency chahte ho, toh mera 5-Day live cohort join karo jahan hum live AI se products build karte hain.",
+                "cta": "Register for the next batch",
+                "why_it_works": "Adapted from Marathi Script 18. Contrasts the old slow way (manual coding) with the new fast way (AI). Appeals to professionals seeking efficiency.",
+                "word_count": 87
+        },
+        {
+                "id": 10,
+                "placement": "YouTube Ad",
+                "headline": "Most logo ko lagta hai AI sirf photos aur reels banane ke liye hai.",
+                "body": "Par reality bahut badi hai.\n\nAaj log AI ka use karke actual SaaS products build kar rahe hain jo recurring revenue generate karte hain.\n\nQuestion ye hai ki kya tum apne ideas ko reality me badalna chahte ho? Agar haan, toh ye 5-day live cohort tumhare liye hai. 'Build Your SaaS in just 5 Days' using zero code.\n\nJisme hum AI agents ka practical use karenge. Agar tumne aaj tak ChatGPT ke alawa kuch use nahi kiya, toh bhi tum ye seekh sakte ho.",
+                "cta": "Join the 5-Day Challenge",
+                "why_it_works": "Adapted from Marathi Script 20. Busts the myth that AI is just for entertainment. Offers the L1 cohort as the serious path for actual revenue generation.",
+                "word_count": 86
+        }
+],
       schwartz: [
         { id: 1, placement: "Instagram Feed Ad", headline: "5 din. INR 2,499. Ek real, working SaaS product — bina ek line code likhe.", body: "Yeh sirf ek course nahi hai.\n\nYeh ek 5-day live sprint hai jisme tu ek actual SaaS product build karta hai.\n\nHar din ek building block:\n📅 Day 1: Idea validate karo — real demand signals se, guesswork se nahi\n📅 Day 2: AI tools se prototype build karo — live, teri aankhon ke saamne\n📅 Day 3: Pricing aur offer structure\n📅 Day 4: First customer dhundho — real outreach, not theory\n📅 Day 5: Launch karo — product is live, customers are coming\n\nSab kuch live. Hinglish mein. Main personally hoon har session mein.\n\nINR 2,499. 5 din. Tera pehla SaaS.\n\nEnroll karo — link in bio.", cta: "Link in bio — enroll now", why_it_works: "Schwartz's Day-by-Day specificity kills the 'how does this actually work?' objection that stops most course purchases. Each day's deliverable is a concrete outcome, not a topic — Schwartz called this 'channeling desire through specific proof.' For an Indian audience that has been burned by vague course promises, the day-by-day plan provides the certainty that converts.", word_count: 115 },
         { id: 2, placement: "Facebook Ad", headline: "INR 2,499 mein woh cheez milti hai jo INR 1,00,000 coding bootcamp nahi de sakti: ek ship hua product.", body: "Coding bootcamp tujhe developer banata hai.\nYeh 5-day cohort tujhe founder banata hai.\n\nDifference:\n\nDeveloper: code likhna jaanta hai\nFounder: jaanta hai kya build karna hai, kaun kharidega, aur kaise distribute karna hai\n\nAI ne developer part solve kar di. Ab sirf founder skills chahiye.\n\nWoh main sikhata hoon — 5 days, live, Hinglish mein — INR 2,499 mein.\n\nDay 5 tak tera product live hoga. Teri pehli customer dhundhne ki strategy hogi. Aur ek recurring revenue business ka foundation hoga.\n\nEnroll karo.", cta: "Enroll — link in comments", why_it_works: "Schwartz's 'existing desire reframed' — Indian youth deeply want the identity shift from 'developer' to 'founder.' This copy names that exact desire and positions the 5-day cohort as the mechanism for that identity transformation. The 'AI ne developer part solve kar di' line is a Schwartz-style 'desire channel' — it removes the objection (I'm not a developer) before it can form.", word_count: 110 },
@@ -685,6 +876,18 @@ const AD_DATA = {
         { id: 9, placement: "Instagram Feed Ad", headline: "Main 25 saal mein tha. Notes app mein 7 SaaS ideas. Zero launched. Sound familiar?", body: "Woh phase khatam hua jab maine realize kiya ki mujhe permission ki zaroorat nahi hai.\n\nCoding seekhni nahi thi. Co-founder dhundhna nahi tha. Funding ki zaroorat nahi thi.\n\nBas ek idea, validation process, aur AI tools.\n\n5-Day Live SaaS Cohort mein yahi sikhata hoon — INR 2,499 mein.\n\nDay 1 se Day 5 tak — notes app se live product tak.\n\nHinglish. Live. AI tools. Main hoon.\n\nLink in bio. Next batch: [date]. 👆", cta: "Link in bio 👆", why_it_works: "Gadzhi's 'notes app graveyard' opener is his most relatable entry point for aspiring Indian founders. '7 SaaS ideas. Zero launched' is a specific, honest confession that mirrors the exact reality of thousands of Indian developers. 'Maine realize kiya ki mujhe permission ki zaroorat nahi hai' is Gadzhi's permission-granting close — he always gives his audience 'permission to act now' as a reframe of their inertia.", word_count: 100 },
         { id: 10, placement: "Twitter/X", headline: "Honest take: ₹2,499 mein 5-day SaaS cohort banana best decision ho sakta hai ya worst. Yeh decide karo:", body: "Best decision agar:\n→ Tu actually build karna chahta hai\n→ Tu live guidance prefer karta hai\n→ Tu coding mein invest nahi karna chahta\n\nWorst decision agar:\n→ Tu sirf knowledge collect karna chahta hai\n→ Tu commit nahi kar sakta 5 din ke liye\n→ Tu expect karta hai ki it'll do everything for you\n\nAgar pehla list tera hai — enroll karo: [link]\nAgar doosra — please don't.",
           cta: "[link] — enroll if serious", why_it_works: "Gadzhi's 'honest take' format on Twitter is his most engagement-driving content type — by presenting 'it could be best or worst,' he creates the very polarization that drives comments and shares. For Indian Twitter where nuanced takes get more engagement than promotional ones, this format performs as content AND as advertising simultaneously. The qualification structure filters for high-commitment leads.", word_count: 95 }
+      ]
+    },
+    L2: {
+      rajjat: [
+        {
+          id: 1, placement: "LinkedIn Ad",
+          headline: "Ek side developers aaj bhi manually code kar rahe hain...",
+          body: "Aur dusri side smart log AI use karke 30 dino ke andar poora SaaS business launch kar rahe hain. Yahi sabse bada gap hai.\n\nAI ke sath tumhe ek poori team ki zaroorat nahi hai. Tum akele ek profitable software build aur launch kar sakte ho. Businesses ko yahi chahiye — fast delivery, low cost, aur solid output.\n\nMere 4 Weeks (30 Days) premium program mein main tumhe exactly yahi sikhaunga. 'Launch your first SaaS in just 30 days.'\n\nSaari classes live hongi, jahan hum zero-code strategy aur AI agents se actually products build karenge.",
+          cta: "Book your spot now — seats limited",
+          why_it_works: "Adapted from Marathi Scripts 18 & 19. Highlights the gap between traditional manual coding and the modern AI workflow. Positions the 30-day L2 program as the ultimate premium solution.",
+          word_count: 98
+        }
       ]
     }
   }
