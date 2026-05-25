@@ -1,0 +1,600 @@
+# Beautiful Ad Copy Dashboard (HTML + Tracking)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ad Copy Dashboard</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Your Ad Data File -->
+  <!-- Keep ad_data.js in same folder -->
+  <script src="./ad_data.js"></script>
+
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+    }
+
+    .copy-card {
+      transition: all 0.25s ease;
+    }
+
+    .copy-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .recorded {
+      border: 2px solid #10b981 !important;
+      background: rgba(16,185,129,0.08);
+    }
+
+    .selected-card {
+      border: 2px solid #60a5fa !important;
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 glass border-b border-white/10 px-6 py-4">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+      <div>
+        <h1 class="text-3xl font-extrabold tracking-tight">
+          SaaS Ad Copy Dashboard
+        </h1>
+
+        <p class="text-slate-300 mt-1">
+          Select scripts • Track recordings • Organize creatives
+        </p>
+      </div>
+
+      <div class="flex gap-3 flex-wrap">
+        <div class="glass px-4 py-2 rounded-2xl">
+          <div class="text-xs text-slate-300">Total Scripts</div>
+          <div id="totalScripts" class="text-2xl font-bold">0</div>
+        </div>
+
+        <div class="glass px-4 py-2 rounded-2xl">
+          <div class="text-xs text-slate-300">Recorded</div>
+          <div id="recordedCount" class="text-2xl font-bold text-emerald-400">0</div>
+        </div>
+
+        <div class="glass px-4 py-2 rounded-2xl">
+          <div class="text-xs text-slate-300">Selected</div>
+          <div id="selectedCount" class="text-2xl font-bold text-blue-400">0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-12 gap-6 p-6">
+
+    <!-- Sidebar -->
+    <aside class="col-span-12 lg:col-span-3 space-y-5">
+
+      <!-- Specialist Filter -->
+      <div class="glass rounded-3xl p-5">
+        <h2 class="font-bold text-lg mb-4">Copywriters</h2>
+
+        <div id="specialistFilters" class="space-y-3"></div>
+      </div>
+
+      <!-- Offer Filter -->
+      <div class="glass rounded-3xl p-5">
+        <h2 class="font-bold text-lg mb-4">Offers</h2>
+
+        <div id="offerFilters" class="space-y-3"></div>
+      </div>
+
+      <!-- Status Filter -->
+      <div class="glass rounded-3xl p-5">
+        <h2 class="font-bold text-lg mb-4">Recording Status</h2>
+
+        <div class="space-y-3">
+
+          <button onclick="setStatusFilter('all')"
+            class="w-full text-left px-4 py-3 rounded-2xl bg-slate-700 hover:bg-slate-600 transition">
+            All Scripts
+          </button>
+
+          <button onclick="setStatusFilter('recorded')"
+            class="w-full text-left px-4 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-600 transition">
+            Recorded
+          </button>
+
+          <button onclick="setStatusFilter('pending')"
+            class="w-full text-left px-4 py-3 rounded-2xl bg-orange-700 hover:bg-orange-600 transition">
+            Pending Recording
+          </button>
+
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Main -->
+    <main class="col-span-12 lg:col-span-9">
+
+      <!-- Search -->
+      <div class="glass rounded-3xl p-5 mb-6">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search headline, platform, copywriter..."
+          class="w-full bg-slate-900/70 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <!-- Cards -->
+      <div id="cardsContainer"
+        class="grid grid-cols-1 xl:grid-cols-2 gap-6 custom-scroll">
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+
+    // =============================
+    // STORAGE KEYS
+    // =============================
+
+    const STORAGE_SELECTED = 'selected_scripts';
+    const STORAGE_RECORDED = 'recorded_scripts';
+
+    // =============================
+    // STATE
+    // =============================
+
+    let selectedSpecialist = 'all';
+    let selectedOffer = 'all';
+    let statusFilter = 'all';
+
+    // =============================
+    // LOCAL STORAGE HELPERS
+    // =============================
+
+    function getSelectedScripts() {
+      return JSON.parse(localStorage.getItem(STORAGE_SELECTED) || '[]');
+    }
+
+    function getRecordedScripts() {
+      return JSON.parse(localStorage.getItem(STORAGE_RECORDED) || '[]');
+    }
+
+    function saveSelectedScripts(data) {
+      localStorage.setItem(STORAGE_SELECTED, JSON.stringify(data));
+    }
+
+    function saveRecordedScripts(data) {
+      localStorage.setItem(STORAGE_RECORDED, JSON.stringify(data));
+    }
+
+    // =============================
+    // TOGGLE SELECTED
+    // =============================
+
+    function toggleSelected(scriptId) {
+
+      const selected = getSelectedScripts();
+
+      if (selected.includes(scriptId)) {
+        const updated = selected.filter(id => id !== scriptId);
+        saveSelectedScripts(updated);
+      } else {
+        selected.push(scriptId);
+        saveSelectedScripts(selected);
+      }
+
+      renderCards();
+      updateStats();
+    }
+
+    // =============================
+    // TOGGLE RECORDED
+    // =============================
+
+    function toggleRecorded(scriptId) {
+
+      const recorded = getRecordedScripts();
+
+      if (recorded.includes(scriptId)) {
+        const updated = recorded.filter(id => id !== scriptId);
+        saveRecordedScripts(updated);
+      } else {
+        recorded.push(scriptId);
+        saveRecordedScripts(recorded);
+      }
+
+      renderCards();
+      updateStats();
+    }
+
+    // =============================
+    // STATUS FILTER
+    // =============================
+
+    function setStatusFilter(value) {
+      statusFilter = value;
+      renderCards();
+    }
+
+    // =============================
+    // BUILD SPECIALIST FILTERS
+    // =============================
+
+    function buildFilters() {
+
+      const specialistContainer = document.getElementById('specialistFilters');
+      const offerContainer = document.getElementById('offerFilters');
+
+      specialistContainer.innerHTML = `
+        <button
+          onclick="selectSpecialist('all')"
+          class="w-full text-left px-4 py-3 rounded-2xl bg-slate-700 hover:bg-slate-600 transition">
+          All Copywriters
+        </button>
+      `;
+
+      AD_DATA.specialists.forEach(spec => {
+
+        specialistContainer.innerHTML += `
+          <button
+            onclick="selectSpecialist('${spec.key}')"
+            class="w-full text-left p-4 rounded-2xl transition hover:scale-[1.02]"
+            style="background:${spec.bg}; color:${spec.color};">
+
+            <div class="font-bold">${spec.name}</div>
+            <div class="text-sm opacity-80">${spec.label}</div>
+          </button>
+        `;
+      });
+
+      offerContainer.innerHTML = `
+        <button
+          onclick="selectOffer('all')"
+          class="w-full text-left px-4 py-3 rounded-2xl bg-slate-700 hover:bg-slate-600 transition">
+          All Offers
+        </button>
+      `;
+
+      Object.entries(AD_DATA.offers).forEach(([key, offer]) => {
+
+        offerContainer.innerHTML += `
+          <button
+            onclick="selectOffer('${key}')"
+            class="w-full text-left p-4 rounded-2xl bg-slate-800 hover:bg-slate-700 transition border border-white/10">
+
+            <div class="font-bold">${offer.name}</div>
+            <div class="text-sm text-slate-300">${offer.tagline}</div>
+            <div class="text-xs text-emerald-400 mt-2">${offer.price}</div>
+          </button>
+        `;
+      });
+    }
+
+    function selectSpecialist(value) {
+      selectedSpecialist = value;
+      renderCards();
+    }
+
+    function selectOffer(value) {
+      selectedOffer = value;
+      renderCards();
+    }
+
+    // =============================
+    // FLATTEN DATA
+    // =============================
+
+    function getAllScripts() {
+
+      const scripts = [];
+
+      Object.entries(AD_DATA.copies).forEach(([offerKey, specialists]) => {
+
+        Object.entries(specialists).forEach(([specialistKey, copies]) => {
+
+          copies.forEach(copy => {
+
+            scripts.push({
+              ...copy,
+              offerKey,
+              specialistKey,
+              uid: `${offerKey}_${specialistKey}_${copy.id}`
+            });
+          });
+        });
+      });
+
+      return scripts;
+    }
+
+    // =============================
+    // UPDATE STATS
+    // =============================
+
+    function updateStats() {
+
+      const total = getAllScripts().length;
+      const selected = getSelectedScripts().length;
+      const recorded = getRecordedScripts().length;
+
+      document.getElementById('totalScripts').innerText = total;
+      document.getElementById('selectedCount').innerText = selected;
+      document.getElementById('recordedCount').innerText = recorded;
+    }
+
+    // =============================
+    // RENDER CARDS
+    // =============================
+
+    function renderCards() {
+
+      const container = document.getElementById('cardsContainer');
+      const search = document.getElementById('searchInput').value.toLowerCase();
+
+      const selectedScripts = getSelectedScripts();
+      const recordedScripts = getRecordedScripts();
+
+      let scripts = getAllScripts();
+
+      // Specialist Filter
+      if (selectedSpecialist !== 'all') {
+        scripts = scripts.filter(s => s.specialistKey === selectedSpecialist);
+      }
+
+      // Offer Filter
+      if (selectedOffer !== 'all') {
+        scripts = scripts.filter(s => s.offerKey === selectedOffer);
+      }
+
+      // Search
+      scripts = scripts.filter(script => {
+
+        return (
+          script.headline.toLowerCase().includes(search) ||
+          script.placement.toLowerCase().includes(search) ||
+          script.body.toLowerCase().includes(search) ||
+          script.specialistKey.toLowerCase().includes(search)
+        );
+      });
+
+      // Status Filter
+      if (statusFilter === 'recorded') {
+        scripts = scripts.filter(script => recordedScripts.includes(script.uid));
+      }
+
+      if (statusFilter === 'pending') {
+        scripts = scripts.filter(script => !recordedScripts.includes(script.uid));
+      }
+
+      container.innerHTML = '';
+
+      scripts.forEach(script => {
+
+        const specialist = AD_DATA.specialists.find(
+          s => s.key === script.specialistKey
+        );
+
+        const isSelected = selectedScripts.includes(script.uid);
+        const isRecorded = recordedScripts.includes(script.uid);
+
+        const card = document.createElement('div');
+
+        card.className = `
+          copy-card glass rounded-3xl p-6 border border-white/10
+          ${isSelected ? 'selected-card' : ''}
+          ${isRecorded ? 'recorded' : ''}
+        `;
+
+        card.innerHTML = `
+
+          <div class="flex items-start justify-between gap-4 mb-5">
+
+            <div>
+              <div
+                class="inline-flex px-3 py-1 rounded-full text-xs font-bold mb-3"
+                style="background:${specialist.bg}; color:${specialist.color};">
+                ${specialist.name}
+              </div>
+
+              <h2 class="text-2xl font-extrabold leading-tight">
+                ${script.headline}
+              </h2>
+
+              <div class="mt-3 text-sm text-slate-300 flex gap-3 flex-wrap">
+                <span>📍 ${script.placement}</span>
+                <span>📝 ${script.word_count || 0} words</span>
+                <span>🎯 ${script.offerKey}</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="bg-slate-950/50 rounded-2xl p-5 mb-5 whitespace-pre-line leading-8 text-slate-100 border border-white/5">
+            ${script.body}
+          </div>
+
+          <div class="bg-slate-900/60 rounded-2xl p-4 mb-5 border border-white/5">
+            <div class="text-xs uppercase tracking-wide text-slate-400 mb-2">
+              CTA
+            </div>
+
+            <div class="font-semibold text-emerald-400">
+              ${script.cta}
+            </div>
+          </div>
+
+          <details class="bg-slate-900/60 rounded-2xl p-4 border border-white/5 mb-5">
+            <summary class="cursor-pointer font-semibold text-blue-300">
+              Why This Copy Works
+            </summary>
+
+            <p class="mt-4 text-slate-300 leading-7 whitespace-pre-line">
+              ${script.why_it_works}
+            </p>
+          </details>
+
+          <div class="flex flex-wrap gap-3">
+
+            <button
+              onclick="toggleSelected('${script.uid}')"
+              class="px-5 py-3 rounded-2xl font-semibold transition
+              ${isSelected
+                ? 'bg-blue-600 hover:bg-blue-500'
+                : 'bg-slate-700 hover:bg-slate-600'}">
+              ${isSelected ? '✓ Selected' : '+ Select Script'}
+            </button>
+
+            <button
+              onclick="toggleRecorded('${script.uid}')"
+              class="px-5 py-3 rounded-2xl font-semibold transition
+              ${isRecorded
+                ? 'bg-emerald-600 hover:bg-emerald-500'
+                : 'bg-orange-600 hover:bg-orange-500'}">
+              ${isRecorded ? '🎬 Recorded' : 'Mark as Recorded'}
+            </button>
+
+            <button
+              onclick="copyText(${JSON.stringify('headline')}, ${JSON.stringify('body')})"
+              class="px-5 py-3 rounded-2xl font-semibold bg-slate-800 hover:bg-slate-700 transition">
+              Copy Script
+            </button>
+
+          </div>
+        `;
+
+        // Fix copy button dynamically
+        const copyBtn = card.querySelectorAll('button')[2];
+
+        copyBtn.onclick = () => {
+          copyText(
+            `${script.headline}\n\n${script.body}\n\nCTA: ${script.cta}`
+          );
+        };
+
+        container.appendChild(card);
+      });
+    }
+
+    // =============================
+    // COPY FUNCTION
+    // =============================
+
+    function copyText(text) {
+
+      navigator.clipboard.writeText(text);
+
+      alert('Script copied successfully!');
+    }
+
+    // =============================
+    // SEARCH LISTENER
+    // =============================
+
+    document.getElementById('searchInput')
+      .addEventListener('input', renderCards);
+
+    // =============================
+    // INITIALIZE
+    // =============================
+
+    buildFilters();
+    renderCards();
+    updateStats();
+
+  </script>
+
+</body>
+</html>
+```
+
+---
+
+## Folder Structure
+
+```bash
+/project-folder
+  ├── index.html
+  └── ad_data.js
+```
+
+---
+
+## Features Included
+
+* Beautiful modern glassmorphism UI
+* All ad scripts automatically rendered
+* Copywriter filters
+* Offer filters
+* Search functionality
+* Select scripts for recording
+* Track recorded videos
+* LocalStorage persistence
+* Copy-to-clipboard
+* Responsive mobile layout
+* CTA + Why It Works section
+* Recording progress stats
+* Pending/Recorded filtering
+
+---
+
+## How Tracking Works
+
+The dashboard stores:
+
+* Selected scripts
+* Recorded scripts
+
+inside browser LocalStorage.
+
+So even after refreshing the page, your recording progress remains saved.
+
+---
+
+## Optional Upgrades You Can Add Later
+
+* Firebase sync
+* Multi-user login
+* Video upload per script
+* Google Sheets integration
+* Analytics dashboard
+* Drag & drop workflow
+* Kanban board
+* AI voiceover generation
+* Reel shot checklist
+* Script approval status
+* Content calendar
